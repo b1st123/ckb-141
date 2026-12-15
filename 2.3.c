@@ -8,6 +8,22 @@
 double getDouble();
 
 /**
+ * @brief Вычисляет среднее арифметическое двух чисел
+ * @param x первое число
+ * @param y второе число
+ * @return Расчитанное значение
+ */
+double getHalfSum(const double x, const double y);
+
+/**
+ * @brief Вычисляет удвоенное произведение двух чисел
+ * @param x первое число
+ * @param y второе число
+ * @return Расчитанное значение
+ */
+double getDoubleProduct(const double x, const double y);
+
+/**
  * @brief Точка входа в программу
  * @return 0, если программа выполнена корректно, иначе не 0
  */
@@ -24,8 +40,8 @@ int main()
         exit(1);
     }
 
-    const double halfSum = (x + y) / 2;
-    const double doubleProduct = 2 * x * y;
+    const double halfSum = getHalfSum(x, y);
+    const double doubleProduct = getDoubleProduct(x, y);
 
     if (x < y)
     {
@@ -51,4 +67,14 @@ double getDouble()
         exit(1);
     }
     return value;
+}
+
+double getHalfSum(const double x, const double y)
+{
+    return (x + y) / 2;
+}
+
+double getDoubleProduct(const double x, const double y)
+{
+    return 2 * x * y;
 }
