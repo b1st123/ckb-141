@@ -72,3 +72,33 @@ double difference(const double first, const double second)
 {
     return first - second;
 }
+
+double product(const double first, const double second)
+{
+    return first * second;
+}
+
+double quotient(const double first, const double second)
+{
+    return first / second;
+}
+
+double getDouble()
+{
+    double value = 0.0;
+    if (scanf("%lf", &value) != 1)
+    {
+        printf("Ошибка: введено не число\n");
+        exit(EXIT_FAILURE);
+    }
+    return value;
+}
+
+void checkDivisor(const double divisor)
+{
+    if (divisor == 0.0)
+    {
+        printf("Ошибка: деление на ноль\n");
+        exit(EXIT_FAILURE);
+    }
+}
