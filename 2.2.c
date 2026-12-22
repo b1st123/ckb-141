@@ -1,17 +1,14 @@
+#define _USE_MATH_DEFINES
 #include <stdio.h>
 #include <math.h>
+#include <float.h>
 #include <stdlib.h>
-
-/**
- * @brief Значение числа пи
- */
-#define PI 3.14159265358979323846
 
 /**
  * @brief Вычисляет значение функции Y по заданной формуле
  * @param x значение переменной x
  * @param a значение переменной a
- * @return Расчитанное значение
+ * @return Рассчитанное значение
  */
 double Y(const double x, const double a);
 
@@ -38,12 +35,12 @@ double Y(const double x, const double a)
 {
     if (x < 1.34)
     {
-        if (x == 0)
+        if (fabs(x) < DBL_EPSILON)
         {
             fprintf(stderr, "Error: деление на 0\n");
             exit(1);
         }
-        return PI * pow(x, 2) - 7 / pow(x, 2);
+        return M_PI * pow(x, 2) - 7 / pow(x, 2);
     }
     else
     {
