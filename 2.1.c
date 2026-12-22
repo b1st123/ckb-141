@@ -1,5 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <math.h>
+#include <float.h>
 
 /**
  * @brief Вычисляет сумму двух чисел
@@ -96,7 +98,7 @@ double getDouble()
 
 void checkDivisor(const double divisor)
 {
-    if (divisor == 0.0)
+    if (fabs(divisor) < DBL_EPSILON)
     {
         printf("Ошибка: деление на ноль\n");
         exit(EXIT_FAILURE);
