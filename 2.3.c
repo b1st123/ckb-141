@@ -1,5 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <math.h>
+#include <float.h>
 
 /**
  * @brief Считывает с клавиатуры значение с плавающей точкой
@@ -11,7 +13,7 @@ double getDouble();
  * @brief Вычисляет среднее арифметическое двух чисел
  * @param x первое число
  * @param y второе число
- * @return Расчитанное значение
+ * @return Рассчитанное значение
  */
 double getHalfSum(const double x, const double y);
 
@@ -19,7 +21,7 @@ double getHalfSum(const double x, const double y);
  * @brief Вычисляет удвоенное произведение двух чисел
  * @param x первое число
  * @param y второе число
- * @return Расчитанное значение
+ * @return Рассчитанное значение
  */
 double getDoubleProduct(const double x, const double y);
 
@@ -34,7 +36,7 @@ int main()
     printf("Введите y:\n");
     double y = getDouble();
 
-    if (x == y)
+    if (fabs(x - y) < DBL_EPSILON)
     {
         printf("Ошибка: числа должны быть не равны друг другу");
         exit(1);
