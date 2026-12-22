@@ -64,7 +64,7 @@ int main()
             s += a;
             n++;
         }
-        while (fabs(a) - e > DBL_EPSILON);
+        while (fabs(Y(x) - s) - e > DBL_EPSILON);
         printf("%lf\t\t\t%lf\t\t\t%lf\n", x, Y(x), s);
     }
     return 0;
